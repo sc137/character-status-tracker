@@ -31,6 +31,7 @@
             <div>
                 <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-amber-500">Varik Emberlain</h1>
                 <p class="text-sm text-gray-400 mt-1 font-medium">Sorcerer Level 5</p>
+                <nav aria-label="Quick links" class="flex flex-wrap gap-3 mt-2 text-xs font-semibold text-amber-400"><a class="underline" href="#spell-reference">Spell Reference</a><a class="underline" href="#consumables">Potions &amp; Scrolls</a></nav>
             </div>
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
                 <!-- Save Status Indicator -->
@@ -298,6 +299,33 @@
                     </div>
                 </section>
 
+                <!-- CONSUMABLES SECTION -->
+                <section id="consumables" class="bg-gray-900 border border-gray-800 rounded-xl p-5 shadow-lg space-y-4">
+                    <h2 class="text-xl font-bold text-amber-500">Consumables</h2>
+                    <p class="text-xs text-gray-400">Add each item separately. Mark as used or cast, restore to undo, or remove. Long rests do not replenish consumables.</p>
+                    <div class="space-y-2"><h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">Potions <span id="potions-count" class="text-gray-400 font-normal normal-case"></span></h3><form class="flex flex-wrap gap-2" onsubmit="addConsumable(event, 'potions')"><input id="potions-name" list="potions-options" required maxlength="120" autocomplete="off" placeholder="Potion name" aria-label="Potion name" class="flex-1 min-w-0 bg-gray-950 border border-gray-700 rounded px-3 py-2 text-sm text-white"><datalist id="potions-options"><option value="Potion of Healing"></option><option value="Potion of Greater Healing"></option><option value="Potion of Superior Healing"></option><option value="Potion of Supreme Healing"></option><option value="Potion of Invisibility"></option><option value="Potion of Resistance"></option><option value="Potion of Speed"></option><option value="Potion of Flying"></option><option value="Potion of Heroism"></option><option value="Potion of Water Breathing"></option><option value="Potion of Fire Breath"></option></datalist><button type="submit" class="px-3 py-2 bg-amber-600 hover:bg-amber-500 text-gray-950 font-bold rounded text-xs">Add potion</button></form><div id="potions-list" class="space-y-2"></div></div>
+                    <div class="space-y-2"><h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">Scroll spells <span id="scrolls-count" class="text-gray-400 font-normal normal-case"></span></h3><form class="flex flex-wrap gap-2" onsubmit="addConsumable(event, 'scrolls')"><input id="scrolls-name" list="scrolls-options" required maxlength="120" autocomplete="off" placeholder="Spell name" aria-label="Scroll spell name" class="flex-1 min-w-0 bg-gray-950 border border-gray-700 rounded px-3 py-2 text-sm text-white"><datalist id="scrolls-options"><option value="Thaumaturgy"></option><option value="Mage Hand"></option><option value="Fire Bolt"></option><option value="Light"></option><option value="Prestidigitation"></option><option value="Message"></option><option value="Hellish Rebuke"></option><option value="Detect Magic"></option><option value="Magic Missile"></option><option value="Misty Step"></option><option value="Hold Person"></option><option value="Darkness"></option><option value="Counterspell"></option><option value="Dispel Magic"></option><option value="Shield"></option><option value="Mage Armor"></option><option value="Feather Fall"></option><option value="Invisibility"></option><option value="Mirror Image"></option><option value="Fly"></option><option value="Fireball"></option><option value="Haste"></option><option value="Lightning Bolt"></option></datalist><button type="submit" class="px-3 py-2 bg-amber-600 hover:bg-amber-500 text-gray-950 font-bold rounded text-xs">Add scroll</button></form><div id="scrolls-list" class="space-y-2"></div></div>
+                </section>
+                <!-- SPELL REFERENCE SECTION -->
+                <section id="spell-reference" class="bg-gray-900 border border-gray-800 rounded-xl p-5 shadow-lg space-y-4">
+                    <h2 class="text-xl font-bold text-amber-500">Varik's Spell Reference</h2>
+                    <p class="text-xs text-gray-400">5e (2014 rules) · 14 spells. Tap a spell to expand. V = verbal, S = somatic, M = material; Conc. = concentration. Use the existing trackers to record casting.</p>
+                    <div class="space-y-2"><h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">Cantrips · At will</h3><details class="bg-gray-950 border border-gray-800 rounded-lg p-3"><summary class="cursor-pointer text-sm font-semibold text-gray-100">Thaumaturgy <span class="text-xs font-normal text-gray-400">· Action · 30 ft.</span></summary><p class="text-xs text-gray-400 mt-2">Up to 1 min. · V</p><p class="text-sm text-gray-300 mt-2">Minor supernatural effects: voice, flames, tremors, sounds, doors/windows or eyes. Up to three lasting effects.</p></details>
+<details class="bg-gray-950 border border-gray-800 rounded-lg p-3"><summary class="cursor-pointer text-sm font-semibold text-gray-100">Mage Hand <span class="text-xs font-normal text-gray-400">· Action · 30 ft.</span></summary><p class="text-xs text-gray-400 mt-2">1 min. · V, S</p><p class="text-sm text-gray-300 mt-2">Manipulate objects using a spectral hand; action to move it up to 30 ft. Maximum 10 lb.; cannot attack or activate magic items.</p></details>
+<details class="bg-gray-950 border border-gray-800 rounded-lg p-3"><summary class="cursor-pointer text-sm font-semibold text-gray-100">Fire Bolt <span class="text-xs font-normal text-gray-400">· Action · 120 ft.</span></summary><p class="text-xs text-gray-400 mt-2">Instant · V, S</p><p class="text-sm text-gray-300 mt-2">Ranged spell attack: 2d10 fire at character level 5. Ignites unattended flammable objects.</p></details>
+<details class="bg-gray-950 border border-gray-800 rounded-lg p-3"><summary class="cursor-pointer text-sm font-semibold text-gray-100">Light <span class="text-xs font-normal text-gray-400">· Action · Touch</span></summary><p class="text-xs text-gray-400 mt-2">1 hr. · V, M</p><p class="text-sm text-gray-300 mt-2">Object shines 20 ft. bright and 20 ft. dim. DEX save if held or worn by hostile creature. One active casting.</p></details>
+<details class="bg-gray-950 border border-gray-800 rounded-lg p-3"><summary class="cursor-pointer text-sm font-semibold text-gray-100">Prestidigitation <span class="text-xs font-normal text-gray-400">· Action · 10 ft.</span></summary><p class="text-xs text-gray-400 mt-2">Up to 1 hr. · V, S</p><p class="text-sm text-gray-300 mt-2">Minor sensory effects, cleaning, soiling, temperature, flavor, flames, marks or trinkets. Up to three noninstant effects.</p></details>
+<details class="bg-gray-950 border border-gray-800 rounded-lg p-3"><summary class="cursor-pointer text-sm font-semibold text-gray-100">Message <span class="text-xs font-normal text-gray-400">· Action · 120 ft.</span></summary><p class="text-xs text-gray-400 mt-2">1 round · V, S, M</p><p class="text-sm text-gray-300 mt-2">Send a private whispered message to a creature; it can whisper a reply. Some barriers and magical silence block it.</p></details></div>
+<div class="space-y-2"><h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">1st-level spells</h3><details class="bg-gray-950 border border-gray-800 rounded-lg p-3"><summary class="cursor-pointer text-sm font-semibold text-gray-100">Hellish Rebuke <span class="text-xs font-normal text-gray-400">· Reaction · 60 ft.</span></summary><p class="text-xs text-gray-400 mt-2">Instant · V, S</p><p class="text-sm text-gray-300 mt-2">Visible creature that damages you makes DEX save for half fire damage. Base 2d10; Varik's innate casting: 3d10, once per long rest.</p></details>
+<details class="bg-gray-950 border border-gray-800 rounded-lg p-3"><summary class="cursor-pointer text-sm font-semibold text-gray-100">Detect Magic <span class="text-xs font-normal text-gray-400">· Action · Self (30 ft.) · Concentration</span></summary><p class="text-xs text-gray-400 mt-2">Conc. up to 10 min. · V, S</p><p class="text-sm text-gray-300 mt-2">Sense nearby magic; action to identify visible auras and their schools. Ritual-tagged; sorcerers normally need a slot.</p></details>
+<details class="bg-gray-950 border border-gray-800 rounded-lg p-3"><summary class="cursor-pointer text-sm font-semibold text-gray-100">Magic Missile <span class="text-xs font-normal text-gray-400">· Action · 120 ft.</span></summary><p class="text-xs text-gray-400 mt-2">Instant · V, S</p><p class="text-sm text-gray-300 mt-2">Three darts automatically hit visible creatures for 1d4+1 force each; distribute as desired. One additional dart per higher slot level.</p></details></div>
+<div class="space-y-2"><h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">2nd-level spells</h3><details class="bg-gray-950 border border-gray-800 rounded-lg p-3"><summary class="cursor-pointer text-sm font-semibold text-gray-100">Misty Step <span class="text-xs font-normal text-gray-400">· Bonus action · Self</span></summary><p class="text-xs text-gray-400 mt-2">Instant · V</p><p class="text-sm text-gray-300 mt-2">Teleport up to 30 ft. to an unoccupied space you can see.</p></details>
+<details class="bg-gray-950 border border-gray-800 rounded-lg p-3"><summary class="cursor-pointer text-sm font-semibold text-gray-100">Hold Person <span class="text-xs font-normal text-gray-400">· Action · 60 ft. · Concentration</span></summary><p class="text-xs text-gray-400 mt-2">Conc. up to 1 min. · V, S, M</p><p class="text-sm text-gray-300 mt-2">Humanoid makes WIS save or is paralyzed; repeats at end of each turn. One extra humanoid per higher slot level; targets within 30 ft. of each other.</p></details>
+<details class="bg-gray-950 border border-gray-800 rounded-lg p-3"><summary class="cursor-pointer text-sm font-semibold text-gray-100">Darkness <span class="text-xs font-normal text-gray-400">· Action · 60 ft. · Concentration</span></summary><p class="text-xs text-gray-400 mt-2">Conc. up to 10 min. · V, M</p><p class="text-sm text-gray-300 mt-2">15-ft. radius magical darkness blocks darkvision and ordinary light. May originate from an object; opaque covering blocks it. Varik: once per long rest.</p></details></div>
+<div class="space-y-2"><h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">3rd-level spells</h3><details class="bg-gray-950 border border-gray-800 rounded-lg p-3"><summary class="cursor-pointer text-sm font-semibold text-gray-100">Counterspell <span class="text-xs font-normal text-gray-400">· Reaction · 60 ft.</span></summary><p class="text-xs text-gray-400 mt-2">Instant · S</p><p class="text-sm text-gray-300 mt-2">Interrupt a creature you see casting. Automatically stops spells at or below slot level; otherwise CHA check, DC 10 + opposing spell level.</p></details>
+<details class="bg-gray-950 border border-gray-800 rounded-lg p-3"><summary class="cursor-pointer text-sm font-semibold text-gray-100">Dispel Magic <span class="text-xs font-normal text-gray-400">· Action · 120 ft.</span></summary><p class="text-xs text-gray-400 mt-2">Instant · V, S</p><p class="text-sm text-gray-300 mt-2">End spells on a creature, object or magical effect. Automatic at or below slot level; otherwise CHA check per higher-level spell, DC 10 + spell level.</p></details></div>
+                    <p class="text-xs text-gray-400">Reference: <a class="text-amber-400 underline" href="https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells" target="_blank" rel="noopener noreferrer">2014 Basic Rules: Spells</a>. Innate usage follows Varik's existing tracker.</p>
+                </section>
                 <!-- CUSTOM TRACKERS SECTION -->
                 <section class="bg-gray-900 border border-gray-800 rounded-xl p-5 shadow-lg">
                     <div class="flex justify-between items-center mb-4">
@@ -421,6 +449,8 @@
                 current: 1,
                 max: 1
             },
+            potions: [],
+            scrolls: [],
             customTrackers: [],
             logs: [] // Persist activity logs directly in browser database
         };
@@ -489,6 +519,8 @@
                     if (!parsed.customTrackers) {
                         parsed.customTrackers = [];
                     }
+                    parsed.potions = Array.isArray(parsed.potions) ? parsed.potions : [];
+                    parsed.scrolls = Array.isArray(parsed.scrolls) ? parsed.scrolls : [];
                     state = parsed;
                 }
             } catch (e) {
@@ -567,6 +599,7 @@
 
             // Render Custom Trackers
             renderCustomTrackers();
+            renderConsumables();
         }
 
         // Render visual dot representations for spell slots
@@ -802,6 +835,71 @@
             logMessage("Long Rest completed. HP, Sorcery Points, Spell Slots, Tides of Chaos, Hellish Rebuke, and Darkness fully restored.");
         }
 
+        // Consumable inventory
+        function addConsumable(event, type) {
+            event.preventDefault();
+            if (type !== 'potions' && type !== 'scrolls') return;
+            const input = document.getElementById(type + '-name');
+            let name = input.value.trim();
+            if (!name) return;
+            if (type === 'potions' && !/^potion\b/i.test(name)) name = 'Potion of ' + name;
+            state[type].push({ name, used: false });
+            input.value = '';
+            saveToLocalStorage();
+            renderConsumables();
+            logMessage('Added ' + (type === 'scrolls' ? 'scroll: ' : '') + name + '.');
+        }
+        function changeConsumable(type, index, remove) {
+            if (type !== 'potions' && type !== 'scrolls') return;
+            const item = state[type][index];
+            if (!item) return;
+            if (remove) {
+                if (!confirm('Remove ' + item.name + ' from inventory?')) return;
+                state[type].splice(index, 1);
+            } else {
+                item.used = !item.used;
+            }
+            saveToLocalStorage();
+            renderConsumables();
+            logMessage((remove ? 'Removed ' : item.used ? (type === 'scrolls' ? 'Cast scroll: ' : 'Used potion: ') : 'Restored ') + item.name + '.');
+        }
+        function renderConsumables() {
+            ['potions', 'scrolls'].forEach(type => {
+                const list = document.getElementById(type + '-list');
+                const items = state[type];
+                document.getElementById(type + '-count').textContent = '(' + items.filter(item => !item.used).length + '/' + items.length + ' available)';
+                list.replaceChildren();
+                if (!items.length) {
+                    const p = document.createElement('p');
+                    p.className = 'text-xs text-gray-500 py-2';
+                    p.textContent = 'No ' + type + ' added.';
+                    list.appendChild(p);
+                    return;
+                }
+                items.forEach((item, index) => {
+                    const row = document.createElement('div');
+                    row.className = 'flex flex-wrap items-center justify-between gap-2 p-3 bg-gray-950 border border-gray-800 rounded-lg';
+                    const label = document.createElement('span');
+                    label.className = 'flex-1 min-w-0 break-words text-sm ' + (item.used ? 'line-through text-gray-500' : 'font-semibold text-gray-200');
+                    label.textContent = (type === 'scrolls' ? 'Scroll: ' : '') + item.name + (item.used ? ' (spent)' : '');
+                    const action = document.createElement('button');
+                    action.type = 'button';
+                    action.className = 'px-3 py-2 bg-gray-800 hover:bg-gray-700 text-xs font-bold rounded text-gray-200';
+                    action.textContent = item.used ? 'Restore' : (type === 'scrolls' ? 'Cast' : 'Use');
+                    action.setAttribute('aria-label', action.textContent + ' ' + item.name);
+                    action.addEventListener('click', () => changeConsumable(type, index, false));
+                    const del = document.createElement('button');
+                    del.type = 'button';
+                    del.className = 'px-3 py-2 bg-red-950/40 hover:bg-red-950/80 text-red-400 text-xs font-bold rounded border border-red-900';
+                    del.textContent = 'Remove';
+                    del.setAttribute('aria-label', 'Remove ' + item.name);
+                    del.addEventListener('click', () => changeConsumable(type, index, true));
+                    row.append(label, action, del);
+                    list.appendChild(row);
+                });
+            });
+        }
+
         // Custom Trackers UI Logic
         function addCustomTracker(event) {
             event.preventDefault();
@@ -973,11 +1071,14 @@
 
         // Global Reset execution
         function resetAll() {
+            const { potions, scrolls } = state;
             state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            state.potions = potions;
+            state.scrolls = scrolls;
             saveToLocalStorage();
             renderApp();
             renderLogs();
-            logMessage("All character parameters reset to defaults.");
+            logMessage("Character parameters reset to defaults; consumable inventory retained.");
         }
     </script>
 </body>
