@@ -335,7 +335,7 @@
             <div>
                 <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-amber-500">Varik Emberlain</h1>
                 <p class="text-sm text-gray-400 mt-1 font-medium">Sorcerer Level 5</p>
-                <nav aria-label="Quick links" class="flex flex-wrap gap-3 mt-2 text-xs font-semibold text-amber-400"><a class="underline" href="#spell-reference">Spell Reference</a><a class="underline" href="#consumables">Potions &amp; Scrolls</a><a class="underline" href="#attunement">Attunement</a></nav>
+                <nav aria-label="Quick links" class="flex flex-wrap gap-3 mt-2 text-xs font-semibold text-amber-400"><a class="underline" href="#spell-reference">Spell Reference</a><a class="underline" href="#consumables">Potions &amp; Scrolls</a><a class="underline" href="#attunement">Attunement</a><a class="underline" href="#spell-ring">Spell Ring</a></nav>
             </div>
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
                 <!-- Save Status Indicator -->
@@ -622,6 +622,25 @@
                     <p id="attune-status" role="status" class="text-xs text-gray-400"></p>
                     <div id="attuned-list" class="space-y-2"></div>
                 </section>
+                <section id="spell-ring" class="bg-gray-900 border border-gray-800 rounded-xl p-5 shadow-lg space-y-3">
+                    <div class="flex flex-wrap justify-between items-center gap-2"><h2 class="text-xl font-bold text-amber-500">Ring of Spell Storing</h2><span id="ring-capacity" role="status" class="text-sm font-bold text-purple-400">0 / 3 levels</span></div>
+                    <p class="text-xs text-gray-400">Custom capacity: three combined spell levels. Stored spells retain their original caster's statistics and slot level. Casting from the ring removes the spell without spending Varik's spell slots. Long rests do not refill or empty the ring.</p>
+                    <div class="flex flex-wrap items-center gap-2"><span id="ring-attunement" class="text-sm font-semibold"></span><button id="ring-attune-btn" type="button" onclick="attuneSpellRing()" class="px-3 py-2 bg-gray-800 hover:bg-gray-700 text-xs font-bold rounded">Attune ring</button></div>
+                    <div id="ring-dots" class="flex gap-2" aria-hidden="true"></div>
+                    <form onsubmit="storeRingSpell(event)" class="space-y-2">
+                        <div class="flex flex-wrap gap-2">
+                            <input id="ring-name" list="ring-spells" maxlength="120" required autocomplete="off" aria-label="Stored spell name" placeholder="Spell name" class="flex-1 min-w-0 bg-gray-950 border border-gray-700 rounded px-3 py-2 text-sm">
+                            <datalist id="ring-spells"><option value="Detect Magic"></option><option value="Magic Missile"></option><option value="Hellish Rebuke"></option><option value="Misty Step"></option><option value="Hold Person"></option><option value="Darkness"></option><option value="Counterspell"></option><option value="Dispel Magic"></option><option value="Shield"></option><option value="Cure Wounds"></option><option value="Healing Word"></option><option value="Fireball"></option></datalist>
+                            <select id="ring-level" aria-label="Slot level used to store spell" class="bg-gray-950 border border-gray-700 rounded px-3 py-2 text-sm"><option value="1">Level 1</option><option value="2">Level 2</option><option value="3">Level 3</option></select>
+                            <button id="ring-store-btn" type="submit" class="px-3 py-2 bg-amber-600 text-gray-950 font-bold rounded text-xs">Store spell</button>
+                        </div>
+                        <input id="ring-notes" maxlength="500" aria-label="Original caster, spell DC, attack bonus or other notes" placeholder="Caster / save DC / attack bonus (optional)" class="w-full bg-gray-950 border border-gray-700 rounded px-3 py-2 text-sm">
+                        <label class="text-sm flex items-center gap-2"><input id="ring-own-slot" type="checkbox" style="min-height:0;width:20px;height:20px;flex:none"> Spend Varik's spell slot when storing</label>
+                        <p class="text-xs text-gray-400">Leave unchecked for a spell already stored or supplied by another caster. The selected level must be the actual slot level used.</p>
+                    </form>
+                    <p id="ring-status" role="status" class="text-xs text-gray-400"></p>
+                    <div id="ring-list" class="space-y-2"></div>
+                </section>
                 <!-- CONSUMABLES SECTION -->
                 <section id="consumables" class="bg-gray-900 border border-gray-800 rounded-xl p-5 shadow-lg space-y-4">
                     <h2 class="text-xl font-bold text-amber-500">Consumables</h2>
@@ -773,6 +792,7 @@
                 max: 1
             },
             attunedItems: [],
+            ringSpells: [],
             dice: { quantity: 1, modifier: 0, lastResult: null, lastDetails: "" },
             potions: [],
             scrolls: [],
@@ -847,6 +867,7 @@
                     parsed.potions = Array.isArray(parsed.potions) ? parsed.potions : [];
                     parsed.scrolls = Array.isArray(parsed.scrolls) ? parsed.scrolls : [];
                     parsed.attunedItems = parsed.attunedItems === undefined ? [] : validateAttunedItems(parsed.attunedItems);
+                    parsed.ringSpells = parsed.ringSpells === undefined ? [] : validateRingSpells(parsed.ringSpells);
                     parsed.dice = parsed.dice === undefined ? { ...DEFAULT_STATE.dice } : validateDiceState(parsed.dice);
                     state = parsed;
                 }
@@ -928,6 +949,7 @@
             renderCustomTrackers();
             renderConsumables();
             renderAttunedItems();
+            renderSpellRing();
             renderDiceState();
         }
 
@@ -1184,14 +1206,14 @@
             const item = state.attunedItems[state.attunedItems.length - 1];
             name.value = ''; notes.value = '';
             logMessage('Attuned to ' + item.name + '.');
-            renderAttunedItems(); attuneStatus('Attuned to ' + item.name + '.');
+            renderAttunedItems(); renderSpellRing(); attuneStatus('Attuned to ' + item.name + '.');
         }
         function removeAttunedItem(index) {
             const item = state.attunedItems[index];
             if (!item || !confirm('End attunement to ' + item.name + '?')) return;
             state.attunedItems.splice(index, 1);
             logMessage('Ended attunement to ' + item.name + '.');
-            renderAttunedItems(); attuneStatus('Attunement ended.');
+            renderAttunedItems(); renderSpellRing(); attuneStatus('Attunement ended.');
         }
         function renderAttunedItems() {
             const list = document.getElementById('attuned-list'), count = state.attunedItems.length;
@@ -1216,6 +1238,73 @@
                 }
                 list.appendChild(row);
             }
+        }
+
+        // Ring of Spell Storing: campaign-specific three-level combined capacity.
+        const RING_CAPACITY = 3;
+        function ringUsed(items = state.ringSpells) { return items.reduce((sum, item) => sum + item.level, 0); }
+        function validateRingSpells(items) {
+            if (!Array.isArray(items) || items.length > RING_CAPACITY) throw new Error('Invalid ring inventory.');
+            const normalized = items.map(item => {
+                if (!item || typeof item.name !== 'string' || !item.name.trim() || item.name.length > 120 ||
+                    !Number.isInteger(item.level) || item.level < 1 || item.level > RING_CAPACITY ||
+                    typeof item.notes !== 'string' || item.notes.length > 500) throw new Error('Invalid stored spell.');
+                return { name: item.name.trim(), level: item.level, notes: item.notes };
+            });
+            if (ringUsed(normalized) > RING_CAPACITY) throw new Error('Ring exceeds three stored spell levels.');
+            return normalized;
+        }
+        function isRingAttuned() { return state.attunedItems.some(item => item.name.trim().replace(/\s+/g, ' ').toLowerCase() === 'ring of spell storing'); }
+        function ringStatus(message) { document.getElementById('ring-status').textContent = message; }
+        function attuneSpellRing() {
+            if (isRingAttuned()) return;
+            try { state.attunedItems = validateAttunedItems([...state.attunedItems, {name:'Ring of Spell Storing',notes:'Custom capacity: 3 combined spell levels.'}]); }
+            catch (error) { ringStatus(error.message); return; }
+            logMessage('Attuned to Ring of Spell Storing.');
+            renderAttunedItems(); renderSpellRing(); ringStatus('Ring attuned.');
+        }
+        function storeRingSpell(event) {
+            event.preventDefault();
+            const name = document.getElementById('ring-name'), level = Number(document.getElementById('ring-level').value), notes = document.getElementById('ring-notes'), own = document.getElementById('ring-own-slot');
+            let next;
+            try { next = validateRingSpells([...state.ringSpells, {name:name.value,level,notes:notes.value}]); }
+            catch(error) { ringStatus(error.message); return; }
+            if (own.checked && (!state.spellSlots[level] || state.spellSlots[level].current < 1)) { ringStatus('No level ' + level + ' spell slot available.'); return; }
+            state.ringSpells = next;
+            if (own.checked) state.spellSlots[level].current--;
+            logMessage('Stored ' + name.value.trim() + ' at level ' + level + ' in the ring' + (own.checked ? ' (spent Varik’s spell slot).' : '.'));
+            name.value = ''; notes.value = ''; own.checked = false;
+            renderApp(); ringStatus('Spell stored.');
+        }
+        function releaseRingSpell(index, cast) {
+            const item = state.ringSpells[index]; if (!item) return;
+            if (cast && !isRingAttuned()) { ringStatus('Attune the ring before casting.'); return; }
+            if (!cast && !confirm('Remove ' + item.name + ' from the ring without casting?')) return;
+            state.ringSpells.splice(index, 1);
+            logMessage((cast ? 'Cast from ring: ' : 'Removed from ring: ') + item.name + ' (level ' + item.level + ').');
+            renderSpellRing(); ringStatus(cast ? 'Spell cast; capacity freed.' : 'Stored spell removed.');
+        }
+        function renderSpellRing() {
+            const used = ringUsed(), attuned = isRingAttuned(), list = document.getElementById('ring-list'), dots = document.getElementById('ring-dots');
+            document.getElementById('ring-capacity').textContent = used + ' / ' + RING_CAPACITY + ' levels stored';
+            document.getElementById('ring-attunement').textContent = attuned ? 'Attuned' : 'Not attuned';
+            const attune = document.getElementById('ring-attune-btn'); attune.disabled = attuned || state.attunedItems.length >= 3; attune.textContent = attuned ? 'Attuned' : state.attunedItems.length >= 3 ? 'No attunement slots' : 'Attune ring';
+            document.getElementById('ring-store-btn').disabled = used >= RING_CAPACITY;
+            const select = document.getElementById('ring-level');
+            if (select.options) { for (const option of select.options) option.disabled = Number(option.value) > RING_CAPACITY - used;
+                if (used < RING_CAPACITY && Number(select.value) > RING_CAPACITY - used) select.value = '1'; }
+            dots.replaceChildren(); for(let i=0;i<RING_CAPACITY;i++){const dot=document.createElement('div');dot.className='w-5 h-5 rounded-full ' + (i<used?'bg-cyan-500':'bg-gray-800 border border-gray-700');dots.appendChild(dot);}
+            list.replaceChildren();
+            if (!state.ringSpells.length) { const p=document.createElement('p');p.className='text-sm text-gray-400';p.textContent='No spells stored.';list.appendChild(p); }
+            state.ringSpells.forEach((item,index)=>{
+                const row=document.createElement('div');row.className='bg-gray-950 border border-gray-800 rounded-lg p-3 flex flex-wrap items-center gap-2';
+                const content=document.createElement('div');content.className='flex-1 min-w-0 break-words';
+                const label=document.createElement('p');label.className='font-semibold text-sm text-gray-200';label.textContent=item.name+' · Level '+item.level;content.appendChild(label);
+                if(item.notes){const p=document.createElement('p');p.className='text-xs text-gray-400';p.textContent=item.notes;content.appendChild(p);}
+                row.appendChild(content);
+                for(const cast of [true,false]){const b=document.createElement('button');b.type='button';b.className='px-3 py-2 bg-gray-800 hover:bg-gray-700 text-xs font-bold rounded';b.textContent=cast?'Cast':'Remove';b.disabled=cast&&!attuned;b.setAttribute('aria-label',b.textContent+' '+item.name);b.addEventListener('click',()=>releaseRingSpell(index,cast));row.appendChild(b);}
+                list.appendChild(row);
+            });
         }
 
         // Consumable inventory
@@ -1467,7 +1556,7 @@
         // Versioned, portable character backups (no network access needed).
         const BACKUP_FORMAT = 'character-status-tracker';
         const BACKUP_CHARACTER = 'Varik_Emberlain';
-        const BACKUP_VERSION = 2;
+        const BACKUP_VERSION = 3;
 
         function backupStatus(message, error = false) {
             const status = document.getElementById('backup-status');
@@ -1518,7 +1607,7 @@
             };
             if (!obj(data) || data.format !== BACKUP_FORMAT || data.character !== BACKUP_CHARACTER)
                 fail('This is not a Varik Emberlain character backup.');
-            if (data.version !== 1 && data.version !== BACKUP_VERSION) fail('Unsupported backup version.');
+            if (![1, 2, BACKUP_VERSION].includes(data.version)) fail('Unsupported backup version.');
             const raw = data.state;
             if (!obj(raw) || !obj(raw.spellSlots) || !obj(raw.tides) || typeof raw.tides.ready !== 'boolean')
                 fail('Missing or invalid character state.');
@@ -1543,6 +1632,7 @@
                 hellishRebuke: pair(raw.hellishRebuke, 'Hellish Rebuke'),
                 darkness: pair(raw.darkness, 'Darkness'),
                 attunedItems: validateAttunedItems(data.version === 1 && raw.attunedItems === undefined ? [] : raw.attunedItems),
+                ringSpells: validateRingSpells(data.version < 3 && raw.ringSpells === undefined ? [] : raw.ringSpells),
                 dice: validateDiceState(data.version === 1 && raw.dice === undefined ? DEFAULT_STATE.dice : raw.dice),
                 potions: items(raw.potions, 'potions'), scrolls: items(raw.scrolls, 'scrolls'),
                 customTrackers, logs };
@@ -1574,15 +1664,16 @@
 
         // Global Reset execution
         function resetAll() {
-            const { potions, scrolls, attunedItems } = state;
+            const { potions, scrolls, attunedItems, ringSpells } = state;
             state = JSON.parse(JSON.stringify(DEFAULT_STATE));
             state.potions = potions;
             state.scrolls = scrolls;
             state.attunedItems = attunedItems;
+            state.ringSpells = ringSpells;
             saveToLocalStorage();
             renderApp();
             renderLogs();
-            logMessage("Character parameters reset to defaults; consumable inventory and attunement retained.");
+            logMessage("Character parameters reset to defaults; consumable inventory, attunement and ring spells retained.");
         }
     </script>
 </body>
