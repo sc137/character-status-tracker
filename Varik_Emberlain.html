@@ -4,28 +4,332 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Varik Emberlain - Sorcerer Level 5</title>
-    <!-- Tailwind CSS for modern utility-first styling -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="theme-color" content="#f2e7d1">
+    <meta name="description" content="Varik Emberlain's 2014 D&D fifth-edition character tracker and spell reference.">
     <style>
-        /* Custom scrollbar styling for a cleaner dark interface */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #111827;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #374151;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #4b5563;
-        }
+    /* Self-contained parchment theme. Utility classes are retained for existing JS renderers. */
+    :root{color-scheme:light;--ui-font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--ink:#2b241b;--focus:#84501d}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;font:1rem/1.55 var(--ui-font);color:var(--ink);overflow-wrap:anywhere}
+    h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.2}svg{display:block;flex-shrink:0}
+    button,input,select,textarea{font:inherit;color:inherit}
+    button{border:1px solid #88745b;background:#ecddc2;cursor:pointer;min-width:44px;min-height:44px;line-height:1.25;touch-action:manipulation;padding:.45rem .65rem}
+    button:disabled{cursor:not-allowed;opacity:.65}
+    input:not([type=file]){min-height:44px;min-width:0;max-width:100%;border:1px solid #88745b}
+    a{color:#654315;text-decoration:underline;text-underline-offset:.18em}
+    :focus-visible{outline:3px solid var(--focus)!important;outline-offset:3px}
+    [hidden]{display:none!important}::selection{background:#e7c98e;color:#2b241b}
+    .block{display:block}
+    .flex{display:flex}
+    .grid{display:grid}
+    .flex-1{flex:1 1 0%;min-width:0}
+    .flex-col{flex-direction:column}
+    .flex-wrap{flex-wrap:wrap}
+    .items-center{align-items:center}
+    .items-baseline{align-items:baseline}
+    .items-start{align-items:flex-start}
+    .items-stretch{align-items:stretch}
+    .justify-between{justify-content:space-between}
+    .justify-center{justify-content:center}
+    .justify-end{justify-content:flex-end}
+    .justify-semibold{justify-content:center}
+    .max-w-4xl{max-width:72rem}
+    .min-h-screen{min-height:100vh}
+    .min-w-0{min-width:0}
+    .mx-auto{margin-inline:auto}
+    .w-full{width:100%}
+    .h-full{height:100%}
+    .overflow-hidden{overflow:hidden}
+    .overflow-y-auto{overflow-y:auto}
+    .break-words{overflow-wrap:anywhere}
+    .font-sans{font-family:var(--ui-font)}
+    .font-mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+    .font-normal{font-weight:400}
+    .font-medium{font-weight:500}
+    .font-semibold{font-weight:600}
+    .font-bold{font-weight:700}
+    .font-extrabold{font-weight:800}
+    .font-black{font-weight:800}
+    .text-center{text-align:center}
+    .uppercase{text-transform:uppercase}
+    .normal-case{text-transform:none}
+    .italic{font-style:italic}
+    .underline{text-decoration:underline}
+    .line-through{text-decoration:line-through}
+    .tracking-tight{letter-spacing:-.025em}
+    .tracking-wide{letter-spacing:.02em}
+    .tracking-wider{letter-spacing:.055em}
+    .border{border-width:1px;border-style:solid}
+    .border-t{border-top-width:1px;border-top-style:solid}
+    .border-b{border-bottom-width:1px;border-bottom-style:solid}
+    .rounded{border-radius:.45rem}
+    .rounded-lg{border-radius:.75rem}
+    .rounded-xl{border-radius:1rem}
+    .rounded-full{border-radius:999px}
+    .shadow-lg{box-shadow:0 5px 20px #4a331213}
+    .opacity-0{opacity:0}
+    .opacity-100{opacity:1}
+    .cursor-pointer{cursor:pointer}
+    .cursor-not-allowed{cursor:not-allowed}
+    .transition{transition:background-color .15s,color .15s,border-color .15s}
+    .transition-all{transition:width .2s}
+    .transition-opacity{transition:opacity .2s}
+    .transition-colors{transition:background-color .2s}
+    .antialiased{-webkit-font-smoothing:antialiased}
+    .animate-pulse{animation:none}
+    .bg-gray-950{background-color:#f9f0df}
+    .hover\:bg-gray-950:hover{background-color:#f9f0df}
+    .bg-gray-900{background-color:#fffaf0}
+    .hover\:bg-gray-900:hover{background-color:#fffaf0}
+    .bg-gray-850{background-color:#f1e4cc}
+    .hover\:bg-gray-850:hover{background-color:#f1e4cc}
+    .bg-gray-800{background-color:#ecddc2}
+    .hover\:bg-gray-800:hover{background-color:#ecddc2}
+    .bg-gray-700{background-color:#e1cfad}
+    .hover\:bg-gray-700:hover{background-color:#e1cfad}
+    .bg-amber-600{background-color:#d6ae69}
+    .hover\:bg-amber-600:hover{background-color:#d6ae69}
+    .bg-amber-500{background-color:#e7c98e}
+    .hover\:bg-amber-500:hover{background-color:#e7c98e}
+    .bg-red-600{background-color:#9c3533}
+    .hover\:bg-red-600:hover{background-color:#9c3533}
+    .bg-red-700{background-color:#852c2a}
+    .hover\:bg-red-700:hover{background-color:#852c2a}
+    .bg-red-950{background-color:#f5e1dc}
+    .hover\:bg-red-950:hover{background-color:#f5e1dc}
+    .bg-red-950\/40{background-color:#f7e6e0}
+    .hover\:bg-red-950\/40:hover{background-color:#f7e6e0}
+    .bg-red-950\/80{background-color:#efd4cc}
+    .hover\:bg-red-950\/80:hover{background-color:#efd4cc}
+    .bg-red-900\/40{background-color:#f7e6e0}
+    .hover\:bg-red-900\/40:hover{background-color:#f7e6e0}
+    .bg-red-900\/60{background-color:#efd4cc}
+    .hover\:bg-red-900\/60:hover{background-color:#efd4cc}
+    .bg-emerald-400{background-color:#347050}
+    .hover\:bg-emerald-400:hover{background-color:#347050}
+    .bg-emerald-600{background-color:#326747}
+    .hover\:bg-emerald-600:hover{background-color:#326747}
+    .bg-emerald-500{background-color:#29583c}
+    .hover\:bg-emerald-500:hover{background-color:#29583c}
+    .bg-emerald-700{background-color:#28593e}
+    .hover\:bg-emerald-700:hover{background-color:#28593e}
+    .bg-emerald-900{background-color:#e1ecde}
+    .hover\:bg-emerald-900:hover{background-color:#e1ecde}
+    .bg-emerald-800{background-color:#d1e3cf}
+    .hover\:bg-emerald-800:hover{background-color:#d1e3cf}
+    .bg-emerald-950{background-color:#e3eee0}
+    .hover\:bg-emerald-950:hover{background-color:#e3eee0}
+    .bg-emerald-950\/40{background-color:#e3eee0}
+    .hover\:bg-emerald-950\/40:hover{background-color:#e3eee0}
+    .bg-emerald-950\/80{background-color:#d2e4cf}
+    .hover\:bg-emerald-950\/80:hover{background-color:#d2e4cf}
+    .bg-blue-600{background-color:#315d85}
+    .hover\:bg-blue-600:hover{background-color:#315d85}
+    .bg-blue-950\/25{background-color:#e3ebf3}
+    .hover\:bg-blue-950\/25:hover{background-color:#e3ebf3}
+    .bg-blue-950\/50{background-color:#d2e0ec}
+    .hover\:bg-blue-950\/50:hover{background-color:#d2e0ec}
+    .bg-purple-950\/40{background-color:#eee6f3}
+    .hover\:bg-purple-950\/40:hover{background-color:#eee6f3}
+    .bg-purple-900\/60{background-color:#e3d5ee}
+    .hover\:bg-purple-900\/60:hover{background-color:#e3d5ee}
+    .bg-cyan-500{background-color:#286f75}
+    .hover\:bg-cyan-500:hover{background-color:#286f75}
+    .text-gray-100{color:#2b241b}
+    .hover\:text-gray-100:hover{color:#2b241b}
+    .text-gray-200{color:#30271e}
+    .hover\:text-gray-200:hover{color:#30271e}
+    .text-gray-300{color:#42372b}
+    .hover\:text-gray-300:hover{color:#42372b}
+    .text-gray-400{color:#5e5041}
+    .hover\:text-gray-400:hover{color:#5e5041}
+    .text-gray-500{color:#62513f}
+    .hover\:text-gray-500:hover{color:#62513f}
+    .text-gray-550{color:#62513f}
+    .hover\:text-gray-550:hover{color:#62513f}
+    .text-gray-950{color:#2b241b}
+    .hover\:text-gray-950:hover{color:#2b241b}
+    .text-amber-300{color:#654315}
+    .hover\:text-amber-300:hover{color:#654315}
+    .text-amber-400{color:#704b18}
+    .hover\:text-amber-400:hover{color:#704b18}
+    .text-amber-500{color:#704b18}
+    .hover\:text-amber-500:hover{color:#704b18}
+    .text-amber-600{color:#704b18}
+    .hover\:text-amber-600:hover{color:#704b18}
+    .text-red-200{color:#812e2b}
+    .hover\:text-red-200:hover{color:#812e2b}
+    .text-red-300{color:#812e2b}
+    .hover\:text-red-300:hover{color:#812e2b}
+    .text-red-400{color:#8b3430}
+    .hover\:text-red-400:hover{color:#8b3430}
+    .text-red-500{color:#8b3430}
+    .hover\:text-red-500:hover{color:#8b3430}
+    .text-emerald-200{color:#28563a}
+    .hover\:text-emerald-200:hover{color:#28563a}
+    .text-emerald-300{color:#28563a}
+    .hover\:text-emerald-300:hover{color:#28563a}
+    .text-emerald-400{color:#28563a}
+    .hover\:text-emerald-400:hover{color:#28563a}
+    .text-blue-300{color:#274e76}
+    .hover\:text-blue-300:hover{color:#274e76}
+    .text-blue-500{color:#274e76}
+    .hover\:text-blue-500:hover{color:#274e76}
+    .text-cyan-400{color:#245a60}
+    .hover\:text-cyan-400:hover{color:#245a60}
+    .text-cyan-500{color:#245a60}
+    .hover\:text-cyan-500:hover{color:#245a60}
+    .text-purple-200{color:#624179}
+    .hover\:text-purple-200:hover{color:#624179}
+    .text-purple-400{color:#624179}
+    .hover\:text-purple-400:hover{color:#624179}
+    .text-purple-500{color:#624179}
+    .hover\:text-purple-500:hover{color:#624179}
+    .text-white{color:#ffffff}
+    .hover\:text-white:hover{color:#ffffff}
+    .border-gray-700{border-color:#88745b}
+    .hover\:border-gray-700:hover{border-color:#88745b}
+    .border-gray-750{border-color:#88745b}
+    .hover\:border-gray-750:hover{border-color:#88745b}
+    .border-gray-800{border-color:#c7b79d}
+    .hover\:border-gray-800:hover{border-color:#c7b79d}
+    .border-gray-900\/50{border-color:#dccfb8}
+    .hover\:border-gray-900\/50:hover{border-color:#dccfb8}
+    .border-amber-550{border-color:#a37933}
+    .hover\:border-amber-550:hover{border-color:#a37933}
+    .border-red-500{border-color:#8b3430}
+    .hover\:border-red-500:hover{border-color:#8b3430}
+    .border-red-800{border-color:#a66a60}
+    .hover\:border-red-800:hover{border-color:#a66a60}
+    .border-red-900{border-color:#a66a60}
+    .hover\:border-red-900:hover{border-color:#a66a60}
+    .border-emerald-500{border-color:#326747}
+    .hover\:border-emerald-500:hover{border-color:#326747}
+    .border-emerald-700{border-color:#6b8c68}
+    .hover\:border-emerald-700:hover{border-color:#6b8c68}
+    .border-emerald-800{border-color:#6b8c68}
+    .hover\:border-emerald-800:hover{border-color:#6b8c68}
+    .border-emerald-900{border-color:#6b8c68}
+    .hover\:border-emerald-900:hover{border-color:#6b8c68}
+    .border-blue-900\/50{border-color:#7995b1}
+    .hover\:border-blue-900\/50:hover{border-color:#7995b1}
+    .border-purple-800{border-color:#977ba8}
+    .hover\:border-purple-800:hover{border-color:#977ba8}
+    .text-xs{font-size:.875rem}
+    .text-sm{font-size:.9375rem}
+    .text-lg{font-size:1.125rem}
+    .text-xl{font-size:1.25rem}
+    .text-2xl{font-size:1.5rem}
+    .text-3xl{font-size:2rem}
+    .text-4xl{font-size:2.5rem}
+    .text-5xl{font-size:3rem}
+    .text-\[10px\]{font-size:.8125rem}
+    .text-\[11px\]{font-size:.875rem}
+    .px-4{padding-inline:1rem}
+    .py-6{padding-block:1.5rem}
+    .pb-4{padding-bottom:1rem}
+    .mb-6{margin-bottom:1.5rem}
+    .gap-4{gap:1rem}
+    .mt-1{margin-top:0.25rem}
+    .gap-3{gap:0.75rem}
+    .mt-2{margin-top:0.5rem}
+    .gap-1\.5{gap:0.375rem}
+    .px-1{padding-inline:0.25rem}
+    .gap-1{gap:0.25rem}
+    .w-1\.5{width:0.375rem}
+    .h-1\.5{height:0.375rem}
+    .gap-2{gap:0.5rem}
+    .py-2{padding-block:0.5rem}
+    .p-3{padding:0.75rem}
+    .gap-6{gap:1.5rem}
+    .p-5{padding:1.25rem}
+    .mb-4{margin-bottom:1rem}
+    .w-6{width:1.5rem}
+    .h-6{height:1.5rem}
+    .w-16{width:4rem}
+    .py-0\.5{padding-block:0.125rem}
+    .p-4{padding:1rem}
+    .mb-2{margin-bottom:0.5rem}
+    .h-3\.5{height:0.875rem}
+    .mt-3{margin-top:0.75rem}
+    .pt-3{padding-top:0.75rem}
+    .px-3{padding-inline:0.75rem}
+    .py-2\.5{padding-block:0.625rem}
+    .py-1\.5{padding-block:0.375rem}
+    .mr-1{margin-right:0.25rem}
+    .w-12{width:3rem}
+    .mr-2{margin-right:0.5rem}
+    .py-1{padding-block:0.25rem}
+    .pb-3{padding-bottom:0.75rem}
+    .px-2{padding-inline:0.5rem}
+    .mb-3{margin-bottom:0.75rem}
+    .px-2\.5{padding-inline:0.625rem}
+    .w-5{width:1.25rem}
+    .h-5{height:1.25rem}
+    .mb-1{margin-bottom:0.25rem}
+    .p-1\.5{padding:0.375rem}
+    .h-80{height:20rem}
+    .w-2\.5{width:0.625rem}
+    .h-2\.5{height:0.625rem}
+    .ml-1{margin-left:0.25rem}
+    .pb-1{padding-bottom:0.25rem}
+    .space-y-2>*+*{margin-top:0.5rem}
+    .space-y-3>*+*{margin-top:0.75rem}
+    .space-y-4>*+*{margin-top:1rem}
+    .space-y-6>*+*{margin-top:1.5rem}
+    .grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}
+    .grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}
+    .min-w-\[28px\]{min-width:28px}
+    .min-w-\[32px\]{min-width:32px}
+    .min-w-\[50px\]{min-width:50px}
+    .duration-100{transition-duration:100ms}
+    .duration-150{transition-duration:150ms}
+    .duration-200{transition-duration:200ms}
+    .duration-300{transition-duration:300ms}
+    @media(min-width:640px){.sm\:flex-row{flex-direction:row}
+.sm\:flex-none{flex:none}
+.sm\:flex-initial{flex:0 1 auto}
+.sm\:items-center{align-items:center}
+.sm\:w-auto{width:auto}
+.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sm\:grid-cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(min-width:960px){.md\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}
+.md\:col-span-8{grid-column:span 8}
+.md\:col-span-4{grid-column:span 4}
+.md\:flex-row{flex-direction:row}
+.md\:items-center{align-items:center}
+.md\:flex-initial{flex:0 1 auto}
+.md\:w-auto{width:auto}
+.md\:text-3xl{font-size:2.1rem}
+.md\:text-5xl{font-size:3rem}}
+    body.bg-gray-950{background:radial-gradient(ellipse at 50% 0,#fff9e9 0,transparent 65%),repeating-linear-gradient(0deg,#a7792908 0 1px,transparent 1px 5px),#f2e7d1}
+    main{padding-bottom:3rem!important}header{padding:1rem 0 1.25rem;border-bottom:2px solid #b69a69!important}
+    header h1{font-size:clamp(1.85rem,5vw,2.75rem);color:#493219}
+    header nav a{display:inline-flex;align-items:center;min-height:44px;font-size:.9375rem}
+    .grid>div{min-width:0}section{scroll-margin-top:1rem}
+    section h2{color:#543819!important;font-size:1.45rem!important}section h3{margin-top:.75rem}
+    #spell-reference details{background:#fcf5e8}#spell-reference details[open]{border-color:#a78c5f}
+    #spell-reference summary{min-height:44px;padding:.5rem 0;line-height:1.45;color:#3b2c20;cursor:pointer}
+    #spell-reference details p{font-size:.9375rem;line-height:1.55}
+    input.text-white,input:not([type=file]){color:var(--ink);background:#fffdf6;font-size:1rem;border-color:#88745b}
+    input.w-12{width:3.5rem}input::placeholder{color:#62513f;opacity:1}
+    button.text-white{color:#fff}button.bg-gray-800,button.bg-gray-850,button.bg-gray-900{border-color:#88745b}
+    button.bg-amber-600{border-color:#92703b}
+    #hp-progress,#sp-progress{min-height:100%}[id^="slot-dots-"]{flex-wrap:wrap;max-width:100%}
+    [id^="val-slots-"],#val-rebuke,#val-darkness{align-self:center}
+    #logs-container{min-height:0;overflow-wrap:anywhere}#backup-status:empty,#attune-status:empty{display:none}
+    .flex>input.flex-1{flex:1 1 8rem}#custom-tracker-form input,#dice-qty,#dice-mod{width:100%}
+    @media(max-width:420px){main.px-4{padding-inline:.75rem}section.p-5{padding:1rem}.flex.justify-between{flex-wrap:wrap}#spell-reference summary span{display:block;padding-left:1rem}#custom-hp-adjust{flex-basis:100%}.flex:has(>#custom-hp-adjust){flex-wrap:wrap}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+    @media(forced-colors:active){button,input,details{border:1px solid ButtonText}:focus-visible{outline-color:Highlight!important}}
     </style>
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen font-sans antialiased selection:bg-amber-500 selection:text-gray-950">
 
-    <div class="max-w-4xl mx-auto px-4 py-6">
+    <main class="max-w-4xl mx-auto px-4 py-6">
         <!-- Header -->
         <header class="border-b border-gray-800 pb-4 mb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
@@ -73,7 +377,7 @@
                     <div class="flex justify-between items-center mb-4">
                         <div class="flex items-center gap-2">
                             <span class="text-red-500">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
                                 </svg>
                             </span>
@@ -81,7 +385,7 @@
                         </div>
                         <div class="text-sm text-gray-400">
                             Max HP: 
-                            <input type="number" id="max-hp-input" value="42" min="1" onchange="updateMaxHP(this.value)" class="w-16 bg-gray-800 border border-gray-700 text-center text-white rounded px-1 py-0.5 focus:ring-1 focus:ring-amber-500 focus:outline-none">
+                            <input type="number" id="max-hp-input" aria-label="Maximum hit points" value="42" min="1" onchange="updateMaxHP(this.value)" class="w-16 bg-gray-800 border border-gray-700 text-center text-white rounded px-1 py-0.5 focus:ring-1 focus:ring-amber-500 focus:outline-none">
                         </div>
                     </div>
 
@@ -101,7 +405,7 @@
                         <!-- Temporary HP Input -->
                         <div class="flex items-center justify-center gap-2 mt-3 pt-3 border-t border-gray-800">
                             <span class="text-xs text-gray-400 uppercase tracking-wider">Temp HP:</span>
-                            <input type="number" id="temp-hp-input" value="0" min="0" onchange="updateTempHP(this.value)" class="w-16 bg-gray-800 border border-gray-700 text-center text-white rounded px-1 py-0.5 focus:ring-1 focus:ring-amber-500 focus:outline-none">
+                            <input type="number" id="temp-hp-input" aria-label="Temporary hit points" value="0" min="0" onchange="updateTempHP(this.value)" class="w-16 bg-gray-800 border border-gray-700 text-center text-white rounded px-1 py-0.5 focus:ring-1 focus:ring-amber-500 focus:outline-none">
                         </div>
                     </div>
 
@@ -116,7 +420,7 @@
                             <button onclick="adjustHP(10)" class="flex-1 min-w-[50px] py-2 bg-emerald-950/40 hover:bg-emerald-950/80 border border-emerald-900 text-emerald-300 rounded font-semibold text-sm transition duration-150 active:scale-95">+10</button>
                         </div>
                         <div class="flex gap-2">
-                            <input type="number" id="custom-hp-adjust" placeholder="Value..." class="flex-1 bg-gray-950 border border-gray-800 text-center text-white rounded px-3 py-2 text-sm focus:ring-1 focus:ring-amber-500 focus:outline-none">
+                            <input type="number" id="custom-hp-adjust" aria-label="Custom HP adjustment" placeholder="Value..." class="flex-1 bg-gray-950 border border-gray-800 text-center text-white rounded px-3 py-2 text-sm focus:ring-1 focus:ring-amber-500 focus:outline-none">
                             <button onclick="applyCustomHP(true)" class="flex-1 py-2 bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-sm rounded transition duration-150 active:scale-95">Heal Custom</button>
                             <button onclick="applyCustomHP(false)" class="flex-1 py-2 bg-red-700 hover:bg-red-600 text-white font-semibold text-sm rounded transition duration-150 active:scale-95">Damage Custom</button>
                         </div>
@@ -128,7 +432,7 @@
                     <div class="flex justify-between items-center mb-4">
                         <div class="flex items-center gap-2">
                             <span class="text-blue-500">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                                <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 21l8.982-11.795-1.32-.135m-5.45.377L12 3L3.018 14.795l1.32.135" />
                                 </svg>
                             </span>
@@ -136,7 +440,7 @@
                         </div>
                         <div class="text-sm text-gray-400">
                             Max Points: 
-                            <input type="number" id="max-sp-input" value="5" min="0" onchange="updateMaxSP(this.value)" class="w-16 bg-gray-800 border border-gray-700 text-center text-white rounded px-1 py-0.5 focus:ring-1 focus:ring-amber-500 focus:outline-none">
+                            <input type="number" id="max-sp-input" aria-label="Maximum sorcery points" value="5" min="0" onchange="updateMaxSP(this.value)" class="w-16 bg-gray-800 border border-gray-700 text-center text-white rounded px-1 py-0.5 focus:ring-1 focus:ring-amber-500 focus:outline-none">
                         </div>
                     </div>
 
@@ -157,8 +461,8 @@
                     <!-- Sorcery Points Adjusters -->
                     <div class="space-y-4">
                         <div class="flex gap-2">
-                            <button onclick="adjustSP(-1)" class="flex-1 py-2.5 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-lg text-lg font-bold transition duration-150 active:scale-95">-1</button>
-                            <button onclick="adjustSP(1)" class="flex-1 py-2.5 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-lg text-lg font-bold transition duration-150 active:scale-95">+1</button>
+                            <button aria-label="Spend sorcery point" onclick="adjustSP(-1)" class="flex-1 py-2.5 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-lg text-lg font-bold transition duration-150 active:scale-95">-1</button>
+                            <button aria-label="Restore sorcery point" onclick="adjustSP(1)" class="flex-1 py-2.5 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-lg text-lg font-bold transition duration-150 active:scale-95">+1</button>
                         </div>
 
                         <!-- Metamagic Quick Options -->
@@ -178,7 +482,7 @@
                 <section class="bg-gray-900 border border-gray-800 rounded-xl p-5 shadow-lg">
                     <div class="flex items-center gap-2 mb-4">
                         <span class="text-cyan-500">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17 17.25 21A1.75 1.75 0 1 0 19.75 18.5l-5.83-5.83m-2.5 2.5a2.5 2.5 0 1 1-3.536-3.536 2.5 2.5 0 0 1 3.536 3.536Zm10.9-10.9a6.97 6.97 0 0 0-9.8 0l-9.8 9.8a1.75 1.75 0 1 0 2.475 2.475l9.8-9.8a6.97 6.97 0 0 0 0-9.8Z" />
                             </svg>
                         </span>
@@ -194,11 +498,11 @@
                             </div>
                             <div class="flex items-center gap-2 w-full sm:w-auto">
                                 <span class="text-xs text-gray-500 mr-1">Max:</span>
-                                <input type="number" id="max-slots-1" value="4" min="0" onchange="updateMaxSlots(1, this.value)" class="w-12 bg-gray-900 border border-gray-750 text-center text-white rounded px-1 py-0.5 text-xs mr-2 focus:outline-none focus:ring-1 focus:ring-amber-500">
+                                <input type="number" id="max-slots-1" aria-label="Maximum first-level slots" value="4" min="0" onchange="updateMaxSlots(1, this.value)" class="w-12 bg-gray-900 border border-gray-750 text-center text-white rounded px-1 py-0.5 text-xs mr-2 focus:outline-none focus:ring-1 focus:ring-amber-500">
                                 <div class="flex gap-1 flex-1 sm:flex-none">
-                                    <button onclick="adjustSlots(1, -1)" class="flex-1 sm:flex-none px-3 py-1 bg-gray-800 hover:bg-gray-700 rounded text-sm font-bold transition active:scale-95">-</button>
+                                    <button aria-label="Spend level 1 spell slot" onclick="adjustSlots(1, -1)" class="flex-1 sm:flex-none px-3 py-1 bg-gray-800 hover:bg-gray-700 rounded text-sm font-bold transition active:scale-95">-</button>
                                     <span id="val-slots-1" class="px-3 py-1 bg-gray-900 rounded font-semibold text-xs border border-gray-800 min-w-[32px] text-center">4</span>
-                                    <button onclick="adjustSlots(1, 1)" class="flex-1 sm:flex-none px-3 py-1 bg-gray-800 hover:bg-gray-700 rounded text-sm font-bold transition active:scale-95">+</button>
+                                    <button aria-label="Restore level 1 spell slot" onclick="adjustSlots(1, 1)" class="flex-1 sm:flex-none px-3 py-1 bg-gray-800 hover:bg-gray-700 rounded text-sm font-bold transition active:scale-95">+</button>
                                 </div>
                             </div>
                         </div>
@@ -211,11 +515,11 @@
                             </div>
                             <div class="flex items-center gap-2 w-full sm:w-auto">
                                 <span class="text-xs text-gray-500 mr-1">Max:</span>
-                                <input type="number" id="max-slots-2" value="3" min="0" onchange="updateMaxSlots(2, this.value)" class="w-12 bg-gray-900 border border-gray-750 text-center text-white rounded px-1 py-0.5 text-xs mr-2 focus:outline-none focus:ring-1 focus:ring-amber-500">
+                                <input type="number" id="max-slots-2" aria-label="Maximum second-level slots" value="3" min="0" onchange="updateMaxSlots(2, this.value)" class="w-12 bg-gray-900 border border-gray-750 text-center text-white rounded px-1 py-0.5 text-xs mr-2 focus:outline-none focus:ring-1 focus:ring-amber-500">
                                 <div class="flex gap-1 flex-1 sm:flex-none">
-                                    <button onclick="adjustSlots(2, -1)" class="flex-1 sm:flex-none px-3 py-1 bg-gray-800 hover:bg-gray-700 rounded text-sm font-bold transition active:scale-95">-</button>
+                                    <button aria-label="Spend level 2 spell slot" onclick="adjustSlots(2, -1)" class="flex-1 sm:flex-none px-3 py-1 bg-gray-800 hover:bg-gray-700 rounded text-sm font-bold transition active:scale-95">-</button>
                                     <span id="val-slots-2" class="px-3 py-1 bg-gray-900 rounded font-semibold text-xs border border-gray-800 min-w-[32px] text-center">3</span>
-                                    <button onclick="adjustSlots(2, 1)" class="flex-1 sm:flex-none px-3 py-1 bg-gray-800 hover:bg-gray-700 rounded text-sm font-bold transition active:scale-95">+</button>
+                                    <button aria-label="Restore level 2 spell slot" onclick="adjustSlots(2, 1)" class="flex-1 sm:flex-none px-3 py-1 bg-gray-800 hover:bg-gray-700 rounded text-sm font-bold transition active:scale-95">+</button>
                                 </div>
                             </div>
                         </div>
@@ -228,11 +532,11 @@
                             </div>
                             <div class="flex items-center gap-2 w-full sm:w-auto">
                                 <span class="text-xs text-gray-500 mr-1">Max:</span>
-                                <input type="number" id="max-slots-3" value="2" min="0" onchange="updateMaxSlots(3, this.value)" class="w-12 bg-gray-900 border border-gray-750 text-center text-white rounded px-1 py-0.5 text-xs mr-2 focus:outline-none focus:ring-1 focus:ring-amber-500">
+                                <input type="number" id="max-slots-3" aria-label="Maximum third-level slots" value="2" min="0" onchange="updateMaxSlots(3, this.value)" class="w-12 bg-gray-900 border border-gray-750 text-center text-white rounded px-1 py-0.5 text-xs mr-2 focus:outline-none focus:ring-1 focus:ring-amber-500">
                                 <div class="flex gap-1 flex-1 sm:flex-none">
-                                    <button onclick="adjustSlots(3, -1)" class="flex-1 sm:flex-none px-3 py-1 bg-gray-800 hover:bg-gray-700 rounded text-sm font-bold transition active:scale-95">-</button>
+                                    <button aria-label="Spend level 3 spell slot" onclick="adjustSlots(3, -1)" class="flex-1 sm:flex-none px-3 py-1 bg-gray-800 hover:bg-gray-700 rounded text-sm font-bold transition active:scale-95">-</button>
                                     <span id="val-slots-3" class="px-3 py-1 bg-gray-900 rounded font-semibold text-xs border border-gray-800 min-w-[32px] text-center">2</span>
-                                    <button onclick="adjustSlots(3, 1)" class="flex-1 sm:flex-none px-3 py-1 bg-gray-800 hover:bg-gray-700 rounded text-sm font-bold transition active:scale-95">+</button>
+                                    <button aria-label="Restore level 3 spell slot" onclick="adjustSlots(3, 1)" class="flex-1 sm:flex-none px-3 py-1 bg-gray-800 hover:bg-gray-700 rounded text-sm font-bold transition active:scale-95">+</button>
                                 </div>
                             </div>
                         </div>
@@ -243,7 +547,7 @@
                 <section class="bg-gray-900 border border-gray-800 rounded-xl p-5 shadow-lg space-y-6">
                     <div class="flex items-center gap-2 border-b border-gray-800 pb-3">
                         <span class="text-purple-500">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 21l8.982-11.795-1.32-.135m-5.45.377L12 3L3.018 14.795l1.32.135" />
                             </svg>
                         </span>
@@ -276,9 +580,9 @@
                             </div>
                             <div class="flex items-center gap-1.5">
                                 <span class="text-xs text-gray-500 mr-1">Uses:</span>
-                                <button onclick="adjustHellishRebuke(-1)" class="px-2 py-1 bg-gray-800 hover:bg-gray-700 text-xs font-bold rounded transition">-</button>
+                                <button aria-label="Spend Hellish Rebuke" onclick="adjustHellishRebuke(-1)" class="px-2 py-1 bg-gray-800 hover:bg-gray-700 text-xs font-bold rounded transition">-</button>
                                 <span id="val-rebuke" class="px-2.5 py-1 bg-gray-900 border border-gray-800 rounded font-semibold text-xs min-w-[28px] text-center text-amber-500">1</span>
-                                <button onclick="adjustHellishRebuke(1)" class="px-2 py-1 bg-gray-800 hover:bg-gray-700 text-xs font-bold rounded transition">+</button>
+                                <button aria-label="Restore Hellish Rebuke" onclick="adjustHellishRebuke(1)" class="px-2 py-1 bg-gray-800 hover:bg-gray-700 text-xs font-bold rounded transition">+</button>
                             </div>
                         </div>
                         <p class="text-xs text-gray-400 mb-3">Reaction triggered by taking damage. Dexterity saving throw or 3d10 fire damage.</p>
@@ -296,9 +600,9 @@
                             </div>
                             <div class="flex items-center gap-1.5">
                                 <span class="text-xs text-gray-500 mr-1">Uses:</span>
-                                <button onclick="adjustDarkness(-1)" class="px-2 py-1 bg-gray-800 hover:bg-gray-700 text-xs font-bold rounded transition">-</button>
+                                <button aria-label="Spend Darkness" onclick="adjustDarkness(-1)" class="px-2 py-1 bg-gray-800 hover:bg-gray-700 text-xs font-bold rounded transition">-</button>
                                 <span id="val-darkness" class="px-2.5 py-1 bg-gray-900 border border-gray-800 rounded font-semibold text-xs min-w-[28px] text-center text-amber-500">1</span>
-                                <button onclick="adjustDarkness(1)" class="px-2 py-1 bg-gray-800 hover:bg-gray-700 text-xs font-bold rounded transition">+</button>
+                                <button aria-label="Restore Darkness" onclick="adjustDarkness(1)" class="px-2 py-1 bg-gray-800 hover:bg-gray-700 text-xs font-bold rounded transition">+</button>
                             </div>
                         </div>
                         <p class="text-xs text-gray-400 mb-3">Concentration, up to 10 minutes. Magical darkness fills a 15-foot radius sphere. Nonmagical light cannot illuminate it.</p>
@@ -349,7 +653,7 @@
                 <section class="bg-gray-900 border border-gray-800 rounded-xl p-5 shadow-lg">
                     <div class="flex justify-between items-center mb-4">
                         <h2 class="text-xl font-bold tracking-wide flex items-center gap-2 text-amber-500">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+                            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                             </svg>
                             Custom Trackers
@@ -357,8 +661,8 @@
                     </div>
 
                     <form id="custom-tracker-form" onsubmit="addCustomTracker(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4 p-3 bg-gray-950 rounded-lg border border-gray-800">
-                        <input type="text" id="custom-name" placeholder="Name (e.g. Hit Dice)" required class="bg-gray-900 border border-gray-750 rounded px-3 py-1.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-amber-500">
-                        <input type="number" id="custom-val" placeholder="Value" required min="0" class="bg-gray-900 border border-gray-750 rounded px-3 py-1.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-amber-500">
+                        <input type="text" id="custom-name" aria-label="Custom tracker name" placeholder="Name (e.g. Hit Dice)" required class="bg-gray-900 border border-gray-750 rounded px-3 py-1.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-amber-500">
+                        <input type="number" id="custom-val" aria-label="Custom tracker initial value" placeholder="Value" required min="0" class="bg-gray-900 border border-gray-750 rounded px-3 py-1.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-amber-500">
                         <button type="submit" class="bg-amber-600 hover:bg-amber-500 text-gray-950 font-bold rounded py-1.5 text-sm transition duration-150">
                             Create Tracker
                         </button>
@@ -379,7 +683,7 @@
                 <section class="bg-gray-900 border border-gray-800 rounded-xl p-5 shadow-lg">
                     <h2 class="text-lg font-bold tracking-wide mb-3 flex items-center gap-2 text-amber-500">
                         <!-- Dice Icon SVG -->
-                        <svg class="w-5 h-5 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg aria-hidden="true" focusable="false" class="w-5 h-5 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
                             <circle cx="8.5" cy="8.5" r="1.5"></circle>
                             <circle cx="15.5" cy="15.5" r="1.5"></circle>
@@ -414,7 +718,7 @@
                     <!-- Output display -->
                     <div class="bg-gray-950 border border-gray-800 rounded p-3 text-center">
                         <div class="text-[10px] text-gray-400 uppercase tracking-wider mb-1">Roll Result</div>
-                        <div id="dice-result-val" class="text-3xl font-extrabold text-amber-500">--</div>
+                        <div id="dice-result-val" role="status" aria-live="polite" class="text-3xl font-extrabold text-amber-500">--</div>
                         <div id="dice-result-details" class="text-[11px] text-gray-550 italic mt-1">Roll details will display here</div>
                     </div>
                 </section>
@@ -435,7 +739,7 @@
             </div>
 
         </div>
-    </div>
+    </main>
 
     <!-- Script Block containing all logic -->
     <script>
