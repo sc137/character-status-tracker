@@ -52,6 +52,15 @@
                 </div>
             </div>
         </header>
+        <section aria-label="Character backup" class="mb-6 p-3 bg-gray-900 border border-gray-800 rounded-lg">
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="exportCharacterState()" class="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-amber-300 border border-gray-700 rounded text-xs font-bold">Export State</button>
+                <button type="button" onclick="document.getElementById('state-import-file').click()" class="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-amber-300 border border-gray-700 rounded text-xs font-bold">Import State</button>
+                <input id="state-import-file" type="file" accept=".json,application/json" hidden onchange="importCharacterState(event)">
+                <span class="text-xs text-gray-400">Save or restore a JSON backup of Varik's current character state.</span>
+            </div>
+            <p id="backup-status" role="status" aria-live="polite" class="text-xs mt-2 text-gray-400"></p>
+        </section>
 
         <!-- Main Grid Layout -->
         <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
@@ -1055,7 +1064,7 @@
             state.logs.forEach(log => {
                 const logEntry = document.createElement('div');
                 logEntry.className = "text-gray-400 border-b border-gray-900/50 pb-1";
-                logEntry.innerHTML = `<span class="text-amber-600 font-semibold">[${log.timestamp}]</span> ${escapeHtml(log.text)}`;
+                logEntry.innerHTML = `<span class="text-amber-600 font-semibold">[${escapeHtml(log.timestamp)}]</span> ${escapeHtml(log.text)}`;
                 container.appendChild(logEntry);
             });
             
@@ -1067,6 +1076,113 @@
             saveToLocalStorage();
             renderLogs();
             logMessage("System log cleared.");
+        }
+
+
+        // Versioned, portable character backups (no network access needed).
+        const BACKUP_FORMAT = 'character-status-tracker';
+        const BACKUP_CHARACTER = 'Varik_Emberlain';
+        const BACKUP_VERSION = 1;
+
+        function backupStatus(message, error = false) {
+            const status = document.getElementById('backup-status');
+            status.textContent = message;
+            status.className = 'text-xs mt-2 ' + (error ? 'text-red-400' : 'text-emerald-400');
+        }
+
+        function exportCharacterState() {
+            let url;
+            try {
+                const now = new Date();
+                const data = { format: BACKUP_FORMAT, version: BACKUP_VERSION, character: BACKUP_CHARACTER,
+                    exportedAt: now.toISOString(), state };
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'Varik_Emberlain-' + now.toISOString().replace(/[:.]/g, '-') + '.json';
+                document.body.appendChild(link);
+                try { link.click(); } finally { link.remove(); }
+                backupStatus('JSON backup download started. Keep the file somewhere safe.');
+            } catch (error) {
+                backupStatus('Export failed: ' + error.message, true);
+            } finally {
+                if (url) setTimeout(() => URL.revokeObjectURL(url), 30000);
+            }
+        }
+
+        function validateCharacterBackup(data) {
+            const obj = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+            const fail = msg => { throw new Error(msg); };
+            const int = (value, name, min = 0, max = Number.MAX_SAFE_INTEGER) => {
+                if (!Number.isSafeInteger(value) || value < min || value > max) fail('Invalid ' + name + '.');
+                return value;
+            };
+            const str = (value, name, max = 10000) => {
+                if (typeof value !== 'string' || !value.trim() || value.length > max) fail('Invalid ' + name + '.');
+                return value;
+            };
+            const pair = (value, name, minMax = 0, cap = Number.MAX_SAFE_INTEGER) => {
+                if (!obj(value)) fail('Missing ' + name + '.');
+                const max = int(value.max, name + ' maximum', minMax, cap);
+                return { current: int(value.current, name + ' current', 0, max), max };
+            };
+            const array = (value, name, cap) => {
+                if (!Array.isArray(value) || value.length > cap) fail('Invalid ' + name + ' list.');
+                return value;
+            };
+            if (!obj(data) || data.format !== BACKUP_FORMAT || data.character !== BACKUP_CHARACTER)
+                fail('This is not a Varik Emberlain character backup.');
+            if (data.version !== BACKUP_VERSION) fail('Unsupported backup version.');
+            const raw = data.state;
+            if (!obj(raw) || !obj(raw.spellSlots) || !obj(raw.tides) || typeof raw.tides.ready !== 'boolean')
+                fail('Missing or invalid character state.');
+            const hp = pair(raw.hp, 'HP', 1);
+            hp.temp = int(raw.hp.temp, 'temporary HP');
+            const spellSlots = {};
+            for (const level of [1, 2, 3]) spellSlots[level] = pair(raw.spellSlots[level], 'level ' + level + ' slots', 0, 1000);
+            const items = (value, name) => array(value, name, 2000).map(item => {
+                if (!obj(item) || typeof item.used !== 'boolean') fail('Invalid ' + name + ' entry.');
+                return { name: str(item.name, name + ' name'), used: item.used };
+            });
+            const customTrackers = array(raw.customTrackers, 'custom trackers', 2000).map(item => {
+                if (!obj(item) || typeof item.id !== 'string' || !/^[0-9]+$/.test(item.id)) fail('Invalid custom tracker ID.');
+                return { id: item.id, name: str(item.name, 'custom tracker name'), current: int(item.current, 'custom tracker value') };
+            });
+            const logs = array(raw.logs, 'activity logs', 40).map(item => {
+                if (!obj(item) || typeof item.timestamp !== 'string' || !/^\d{2}:\d{2}:\d{2}$/.test(item.timestamp)) fail('Invalid log timestamp.');
+                return { timestamp: item.timestamp, text: str(item.text, 'log message', 100000) };
+            });
+            // Construct only known properties; never merge untrusted JSON into live state.
+            return { hp, sp: pair(raw.sp, 'sorcery points'), spellSlots, tides: { ready: raw.tides.ready },
+                hellishRebuke: pair(raw.hellishRebuke, 'Hellish Rebuke'),
+                darkness: pair(raw.darkness, 'Darkness'),
+                potions: items(raw.potions, 'potions'), scrolls: items(raw.scrolls, 'scrolls'),
+                customTrackers, logs };
+        }
+
+        async function importCharacterState(event) {
+            const input = event.target;
+            const file = input.files && input.files[0];
+            input.value = '';
+            if (!file) return;
+            try {
+                if (file.size > 2 * 1024 * 1024) throw new Error('Backup exceeds the 2 MB size limit.');
+                const imported = validateCharacterBackup(JSON.parse(await file.text()));
+                if (!confirm('Replace Varik\'s current character state with this backup? Export your current state first if you need to keep it.')) {
+                    backupStatus('Import canceled. Current state unchanged.');
+                    return;
+                }
+                // Write first: if storage is blocked or full, retain the current live state.
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(imported));
+                state = imported;
+                renderApp();
+                renderLogs();
+                triggerSaveFeedback();
+                backupStatus('Character state restored and saved to this browser.');
+            } catch (error) {
+                backupStatus('Import failed: ' + error.message, true);
+            }
         }
 
         // Global Reset execution
