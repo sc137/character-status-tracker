@@ -19,6 +19,7 @@
     .ring-slots{display:grid;gap:9px}.ring-slot{display:grid;grid-template-columns:28px 1fr auto;gap:9px;align-items:center}.ring-number{width:28px;height:28px;display:grid;place-items:center;border:1px solid rgba(151,106,39,.38);border-radius:50%;color:var(--gold);font:700 .8rem Georgia,serif}.ring-slot select{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;background:#fffdf8;padding:9px}.ring-slot.expended select{opacity:.5;text-decoration:line-through}
     .spellbook{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}.spellbook[hidden]{display:none}.spellbook-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.spellbook-group{border-radius:10px;background:#f8f3e9;padding:12px}.spellbook-group h3{margin:0 0 8px;color:var(--gold);font:700 .78rem Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}.spell-choice{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px;font-size:.82rem}.quantity{display:grid;grid-template-columns:28px 24px 28px;align-items:center;text-align:center}.qty-button{width:28px;height:28px;border:1px solid var(--line);border-radius:7px;background:#fffdf8;color:var(--ink);cursor:pointer;font-weight:800}.qty-button:disabled{cursor:not-allowed;opacity:.35}.spell-count{font-weight:800;color:var(--gold)}.notice{margin:13px 0 0;padding:10px 12px;border-left:3px solid var(--gold);background:rgba(151,106,39,.07);color:var(--muted);font-size:.8rem}.field-notes{margin-top:14px}.field-notes textarea{display:block;width:100%;min-height:190px;resize:vertical;border:1px solid var(--line);border-radius:10px;background:#fffdf8;color:var(--ink);padding:14px;line-height:1.55}.field-notes textarea::placeholder{color:#929b97}
     .spell-dialog{width:min(1000px,calc(100% - 28px));max-height:88vh;margin:auto;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);box-shadow:0 28px 80px rgba(28,35,31,.3)}.spell-dialog::backdrop{background:rgba(30,37,34,.58);backdrop-filter:blur(2px)}.dialog-shell{padding:22px}.dialog-head{position:sticky;top:-22px;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin:-22px -22px 16px;padding:22px;background:rgba(255,253,247,.97);border-bottom:1px solid var(--line)}.dialog-head h2{margin:0;font:500 1.75rem Georgia,serif}.dialog-head p{margin:4px 0 0;color:var(--muted);font-size:.82rem}.dialog-close{flex:0 0 auto}.spell-tools{display:grid;grid-template-columns:1fr 180px;gap:10px;margin-bottom:14px}.spell-tools input,.spell-tools select{width:100%;border:1px solid var(--line);border-radius:9px;background:#fffdf8;color:var(--ink);padding:10px 12px}.detail-spells{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.spell-card{border:1px solid var(--line);border-radius:11px;background:#f8f3e9;padding:14px}.spell-card[hidden]{display:none}.spell-card h3{margin:0;font:500 1.15rem Georgia,serif}.spell-tags{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 11px}.spell-tag{border-radius:999px;background:#efe5d2;padding:4px 7px;color:#76531f;font-size:.7rem;font-weight:700}.spell-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;margin:0 0 11px}.spell-meta div{min-width:0}.spell-meta dt{color:var(--muted);font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.spell-meta dd{margin:1px 0 0;font-size:.8rem}.spell-effect,.spell-quick{margin:0;font-size:.83rem}.spell-quick{margin-top:9px;padding-top:9px;border-top:1px solid var(--line);color:var(--teal);font-weight:700}.no-spell-results{grid-column:1/-1;margin:0;padding:26px;text-align:center;color:var(--muted)}footer{display:flex;justify-content:space-between;gap:16px;margin-top:20px;padding:14px 2px;color:var(--muted);font-size:.72rem;border-top:1px solid var(--line)}
+    .top-actions{flex-wrap:wrap}.ration-summary{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 10px}.ration-summary strong{font:500 2.7rem Georgia,serif}.ration-warning,.operation-error{color:var(--red);font-weight:700}.ration-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.ration-actions .button,.ration-form .button{flex:1}.ration-form{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.ration-form label{width:100%;margin-bottom:0}.ration-form input{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;background:#fffdf8;color:var(--ink);padding:9px 11px}.button:disabled{cursor:not-allowed;opacity:.45}.backup-status{margin:0 0 14px}.backup-status:empty,.ration-status:empty{display:none}.ration-status{margin:10px 0 0}
     @media(max-width:850px){.combat,.dashboard{grid-template-columns:1fr}.save-grid{grid-template-columns:repeat(3,1fr)}}
     @media(max-width:700px){.detail-spells{grid-template-columns:1fr}.spell-tools{grid-template-columns:1fr}.panel-head{align-items:flex-start}.panel-actions{justify-content:flex-start}}
     @media(max-width:560px){.shell{width:min(100% - 20px,1180px);padding-top:18px}.seal{width:56px;height:56px;font-size:1rem}.hero h1{font-size:2.75rem}.top-actions{justify-content:stretch;flex-wrap:wrap}.persist{width:100%;margin-bottom:2px}.top-actions .button{flex:1}.resource-grid,.prepared-list,.spellbook-grid{grid-template-columns:1fr}.save-grid{grid-template-columns:repeat(2,1fr)}.ring-slot{grid-template-columns:28px 1fr}.ring-slot .button{grid-column:2}.track-row.consumable-row{grid-template-columns:1fr auto}.track-row.consumable-row .remove-consumable{grid-column:2}.consumable-form{grid-template-columns:1fr}.hp-line{align-items:flex-end}.hp-form{flex-wrap:wrap}.dialog-shell{padding:16px}.dialog-head{top:-16px;margin:-16px -16px 14px;padding:16px}footer{flex-direction:column}}
@@ -41,8 +42,14 @@
       const LIMITS={"1st":4,"2nd":3,"3rd":2,"4th":1};
       const ALL_LEVELED=Object.keys(LIMITS).flatMap(level=>SPELLS[level].map(name=>({level,name})));
       const COMMON_SCROLLS=ALL_LEVELED.map(spell=>spell.name);
-      const DEFAULT={hp:28,wand:8,prepared:{"1st":[],"2nd":[],"3rd":[],"4th":[]},ring:[{name:"Magic Missile",used:false},{name:"Shield",used:false},{name:"Web",used:false}],potions:[{id:"potion-default-1",name:"Cure Light Wounds",used:false},{id:"potion-default-2",name:"Cure Serious Wounds",used:false},{id:"potion-default-3",name:"Giant Strength",used:false},{id:"potion-default-4",name:"Invisibility",used:false}],scrolls:[{id:"scroll-default-1",name:"Dimension Door",used:false},{id:"scroll-default-2",name:"Fly",used:false},{id:"scroll-default-3",name:"Protection from Normal Missiles",used:false}],fieldNotes:""};
+      const DEFAULT={hp:28,wand:8,prepared:{"1st":[],"2nd":[],"3rd":[],"4th":[]},ring:[{name:"Magic Missile",used:false},{name:"Shield",used:false},{name:"Web",used:false}],potions:[{id:"potion-default-1",name:"Cure Light Wounds",used:false},{id:"potion-default-2",name:"Cure Serious Wounds",used:false},{id:"potion-default-3",name:"Giant Strength",used:false},{id:"potion-default-4",name:"Invisibility",used:false}],scrolls:[{id:"scroll-default-1",name:"Dimension Door",used:false},{id:"scroll-default-2",name:"Fly",used:false},{id:"scroll-default-3",name:"Protection from Normal Missiles",used:false}],fieldNotes:"",rations:{remaining:0,consumed:0}};
       const KEY="reylan-thorn-tracker-v1";
+      const BACKUP_FORMAT="character-status-tracker",BACKUP_CHARACTER="Reylan_Thorn",BACKUP_VERSION=1,RATION_LIMIT=99999;
+      function validateRations(value){
+        if(!value||typeof value!=="object"||Array.isArray(value)||!Number.isSafeInteger(value.remaining)||value.remaining<0||value.remaining>RATION_LIMIT||!Number.isSafeInteger(value.consumed)||value.consumed<0)throw new Error("Invalid ration quantities.");
+        return {remaining:value.remaining,consumed:value.consumed};
+      }
+      function restoreRations(value){try{return validateRations(value)}catch{return {...DEFAULT.rations}}}
       let editorOpen=false;
       let preparedSerial=0;
       let potionSerial=0;
@@ -57,12 +64,87 @@
       const normalizePotions=potions=>Array.isArray(potions)?potions.map((entry,index)=>typeof entry==="string"?{id:`migrated-potion-${index}`,name:normalizePotionName(entry),used:false}:{id:entry.id||`migrated-potion-${index}`,name:normalizePotionName(entry.name),used:!!entry.used}).filter(entry=>entry.name):Object.entries(potions||{}).map(([name,used],index)=>({id:`migrated-potion-${index}`,name:normalizePotionName(name),used:!!used})).filter(entry=>entry.name);
       const normalizeScrolls=scrolls=>Array.isArray(scrolls)?scrolls.map((entry,index)=>typeof entry==="string"?{id:`migrated-scroll-${index}`,name:normalizeScrollName(entry),used:false}:{id:entry.id||`migrated-scroll-${index}`,name:normalizeScrollName(entry.name),used:!!entry.used}).filter(entry=>entry.name):Object.entries(scrolls||{}).map(([name,used],index)=>({id:`migrated-scroll-${index}`,name:normalizeScrollName(name),used:!!used})).filter(entry=>entry.name);
       const hadSavedState=(()=>{try{return localStorage.getItem(KEY)!==null}catch{return false}})();
-      const load=()=>{try{const saved=JSON.parse(localStorage.getItem(KEY));return saved?{...clone(DEFAULT),...saved,prepared:normalizePrepared(saved.prepared,saved.cast),potions:normalizePotions(saved.potions??DEFAULT.potions),scrolls:normalizeScrolls(saved.scrolls??DEFAULT.scrolls)}:clone(DEFAULT)}catch{return clone(DEFAULT)}};
+      const load=()=>{try{const saved=JSON.parse(localStorage.getItem(KEY));return saved?{...clone(DEFAULT),...saved,prepared:normalizePrepared(saved.prepared,saved.cast),potions:normalizePotions(saved.potions??DEFAULT.potions),scrolls:normalizeScrolls(saved.scrolls??DEFAULT.scrolls),rations:restoreRations(saved.rations)}:clone(DEFAULT)}catch{return clone(DEFAULT)}};
       let state=load();
       let saveLabel=hadSavedState?"Restored from this device":"Saves on this device";
       const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch{return false}};
       const esc=value=>String(value).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
       const options=current=>'<option value="">Empty slot</option>'+ALL_LEVELED.map(s=>`<option value="${esc(s.name)}" ${s.name===current?"selected":""}>${s.level} — ${esc(s.name)}</option>`).join("");
+
+      function rationMarkup(){
+        const {remaining,consumed}=state.rations;
+        return `<article class="panel" id="rations"><div class="panel-head"><div><h2>Daily rations</h2><p>One ration per in-game day</p></div></div><div class="ration-summary"><strong>${remaining}</strong><span>${remaining===1?"day":"days"} of food remaining</span></div><p class="subtle">${consumed} daily ration${consumed===1?"":"s"} consumed</p>${remaining===0?'<p class="ration-warning">Out of rations.</p>':""}<div class="ration-actions"><button type="button" class="button primary" id="ration-consume" ${remaining===0||consumed===Number.MAX_SAFE_INTEGER?"disabled":""}>Consume 1 day</button><button type="button" class="button" id="ration-undo" ${consumed===0||remaining===RATION_LIMIT?"disabled":""}>Undo consumption</button></div><form class="ration-form" id="ration-form"><label class="label" for="ration-amount">Ration quantity (days)</label><input id="ration-amount" type="number" min="0" max="${RATION_LIMIT}" step="1" required placeholder="Enter quantity"><button type="submit" class="button" value="add">Add</button><button type="submit" class="button" value="set">Set total</button></form><p id="ration-status" class="subtle ration-status" role="status" aria-live="polite"></p><p class="notice">Record consumption manually. Sunrise does not consume a ration automatically.</p></article>`;
+      }
+      function rationStatus(message){
+        const status=document.getElementById("ration-status");
+        status.textContent=message;status.classList.add("operation-error");
+      }
+      function changeRations(remaining,consumed){
+        try{state.rations=validateRations({remaining,consumed});commit()}catch(error){rationStatus(error.message)}
+      }
+
+      function backupStatus(message,error=false){
+        const status=document.getElementById("backup-status");
+        status.textContent=message;status.classList.toggle("operation-error",error);
+      }
+      function exportCharacterState(){
+        let url;
+        try{
+          const now=new Date();
+          const data={format:BACKUP_FORMAT,version:BACKUP_VERSION,character:BACKUP_CHARACTER,exportedAt:now.toISOString(),state};
+          const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+          url=URL.createObjectURL(blob);
+          const link=document.createElement("a");
+          link.href=url;link.download=BACKUP_CHARACTER+"-"+now.toISOString().replace(/[:.]/g,"-")+".json";
+          document.body.appendChild(link);
+          try{link.click()}finally{link.remove()}
+          backupStatus("JSON backup download started. Keep the file somewhere safe.");
+        }catch(error){backupStatus("Export failed: "+error.message,true)}
+        finally{if(url)setTimeout(()=>URL.revokeObjectURL(url),30000)}
+      }
+      function validateCharacterBackup(data){
+        const obj=value=>value!==null&&typeof value==="object"&&!Array.isArray(value);
+        const fail=message=>{throw new Error(message)};
+        const str=(value,label)=>{if(typeof value!=="string"||!value.trim())fail("Invalid "+label+".");return value};
+        const num=(value,label,max,integer=false)=>{if(!Number.isFinite(value)||value<0||value>max||(integer&&!Number.isSafeInteger(value)))fail("Invalid "+label+".");return value};
+        if(!obj(data)||data.format!==BACKUP_FORMAT||data.character!==BACKUP_CHARACTER)fail("This is not a Reylan Thorn character backup.");
+        if(data.version!==BACKUP_VERSION)fail("Unsupported backup version.");
+        const raw=data.state;
+        if(!obj(raw)||!obj(raw.prepared)||typeof raw.fieldNotes!=="string")fail("Missing or invalid character state.");
+        const entries=(list,label,flag,ids,max=Infinity)=>{
+          if(!Array.isArray(list)||list.length>max)fail("Invalid "+label+" list.");
+          return list.map(item=>{
+            if(!obj(item)||typeof item[flag]!=="boolean")fail("Invalid "+label+" entry.");
+            const id=str(item.id,label+" ID"),name=str(item.name,label+" name");
+            if(ids.has(id))fail("Duplicate "+label+" ID.");
+            ids.add(id);
+            return {id,name,[flag]:item[flag]};
+          });
+        };
+        const ids=new Set(),prepared={};
+        for(const level of Object.keys(LIMITS))prepared[level]=entries(raw.prepared[level],"prepared spell","cast",ids,LIMITS[level]);
+        if(!Array.isArray(raw.ring)||raw.ring.length!==3)fail("Invalid spell ring.");
+        const ring=raw.ring.map(slot=>{
+          if(!obj(slot)||typeof slot.name!=="string"||typeof slot.used!=="boolean"||(!slot.name&&slot.used)||(slot.name&&!ALL_LEVELED.some(spell=>spell.name===slot.name)))fail("Invalid ring spell slot.");
+          return {name:slot.name,used:slot.used};
+        });
+        return {hp:num(raw.hp,"hit points",28),wand:num(raw.wand,"wand charges",8,true),prepared,ring,
+          potions:entries(raw.potions,"potion","used",new Set()),scrolls:entries(raw.scrolls,"scroll","used",new Set()),
+          fieldNotes:raw.fieldNotes,rations:validateRations(raw.rations)};
+      }
+      async function importCharacterState(event){
+        const input=event.target,file=input.files&&input.files[0];
+        input.value="";
+        if(!file)return;
+        try{
+          const imported=validateCharacterBackup(JSON.parse(await file.text()));
+          if(!confirm("Replace Reylan's current character state with this backup? Export the current state first if you need to keep it.")){backupStatus("Import canceled. Current state unchanged.");return}
+          // Save first to protect the current state if local storage is full or blocked.
+          localStorage.setItem(KEY,JSON.stringify(imported));
+          state=imported;editorOpen=false;saveLabel="Saved on this device";render();
+          backupStatus("Character state restored and saved to this browser.");
+        }catch(error){backupStatus("Import failed: "+error.message,true)}
+      }
 
       function preparedMarkup(){
         return Object.keys(LIMITS).map(level=>{
@@ -111,7 +193,8 @@
         document.getElementById("app").innerHTML=`
           <main class="shell">
             <header class="hero"><div><p class="eyebrow">Magic User 7</p><h1>Reylan Thorn</h1><p class="tagline">Field ledger &amp; spell tracker</p></div><div class="seal" aria-hidden="true">RT</div></header>
-            <nav class="top-actions" aria-label="Tracker actions"><span class="persist" role="status" aria-live="polite"><span class="persist-dot"></span>${saveLabel}</span><button class="button" id="sunrise-all">Sunrise: recharge wand</button><button class="button danger" id="reset">Reset tracker</button></nav>
+            <nav class="top-actions" aria-label="Tracker actions"><span class="persist" role="status" aria-live="polite"><span class="persist-dot"></span>${saveLabel}</span><button class="button" id="export-backup">Export JSON</button><button class="button" id="import-backup">Import JSON</button><input type="file" id="backup-file" accept=".json,application/json" hidden><button class="button" id="sunrise-all">Sunrise: recharge wand</button><button class="button danger" id="reset">Reset tracker</button></nav>
+            <p class="subtle backup-status" id="backup-status" role="status" aria-live="polite"></p>
             <section class="combat" aria-label="Combat overview">
               <article class="card hp-card"><p class="label">Hit points</p><div class="hp-line"><div><div class="hp-value"><strong>${state.hp}</strong><span>/ 28</span></div><div class="detail">${state.hp===0?"Down":state.hp<=7?"Critical":state.hp<=14?"Bloodied":"Standing"} · ${Math.round(hpPct)}%</div></div><div class="hp-actions"><button class="icon-button" data-hp="-1" aria-label="Lose one hit point">−</button><button class="icon-button" data-hp="1" aria-label="Recover one hit point">+</button></div></div><form class="hp-form" id="hp-form"><input id="hp-amount" type="number" min="1" value="1" aria-label="Hit point amount"><button class="button small" name="mode" value="damage">Damage</button><button class="button small" name="mode" value="heal">Heal</button></form></article>
               <article class="card stat-card"><p class="label">Armor class</p><strong class="big-stat">4</strong><span class="detail">Bracers AC 6 · Ring of Protection +1</span></article>
@@ -125,6 +208,7 @@
               <div class="stack">
                 <article class="panel"><div class="panel-head"><div><h2>Wand of Magic Missiles</h2><p>8 charges · regains all expended charges at sunrise</p></div><strong>${state.wand}/8</strong></div><div class="charges"><div class="charge-pips" aria-label="${state.wand} charges remaining">${Array.from({length:8},(_,i)=>`<button class="pip ${i<state.wand?"full":""}" data-wand-set="${i+1}" aria-label="Set wand to ${i+1} charges"></button>`).join("")}</div><div><button class="icon-button" data-wand="-1" aria-label="Use one wand charge">−</button> <button class="icon-button" data-wand="1" aria-label="Restore one wand charge">+</button></div></div><button class="button sunrise" id="sunrise-wand">Refresh at sunrise</button></article>
                 <article class="panel"><div class="panel-head"><div><h2>Ring of Spell Storing</h2><p>Assign one spell to each of the three slots</p></div></div><div class="ring-slots">${state.ring.map((slot,i)=>`<div class="ring-slot ${slot.used?"expended":""}"><span class="ring-number">${i+1}</span><select data-ring="${i}" aria-label="Ring spell slot ${i+1}">${options(slot.name)}</select><button class="button small" data-ring-use="${i}">${slot.used?"Restore":"Expend"}</button></div>`).join("")}</div></article>
+                ${rationMarkup()}
                 <article class="panel"><div class="panel-head"><div><h2>Consumables</h2><p>Potions and scroll spells</p></div></div><p class="label">Potions</p><form class="consumable-form" id="potion-form"><input id="potion-name" list="common-potions" autocomplete="off" placeholder="Choose a common potion or type any name" aria-label="Potion name"><datalist id="common-potions">${COMMON_POTIONS.map(name=>`<option value="${esc(name)}"></option>`).join("")}</datalist><button class="button small primary" type="submit">Add potion</button></form><div class="list">${potionMarkup()}</div><p class="label" style="margin-top:16px">Scroll spells</p><form class="consumable-form" id="scroll-form"><input id="scroll-name" list="common-scrolls" autocomplete="off" placeholder="Choose a known spell or type any spell" aria-label="Scroll spell name"><datalist id="common-scrolls">${COMMON_SCROLLS.map(name=>`<option value="${esc(name)}"></option>`).join("")}</datalist><button class="button small primary" type="submit">Add scroll spell</button></form><div class="list">${scrollMarkup()}</div></article>
               </div>
             </section>
@@ -137,6 +221,19 @@
 
       function commit(){saveLabel=save()?"Saved on this device":"Local saving unavailable";render()}
       function wire(){
+        document.getElementById("export-backup").onclick=exportCharacterState;
+        const backupInput=document.getElementById("backup-file");
+        document.getElementById("import-backup").onclick=()=>backupInput.click();
+        backupInput.onchange=importCharacterState;
+        document.getElementById("ration-consume").onclick=()=>{if(state.rations.remaining>0&&state.rations.consumed<Number.MAX_SAFE_INTEGER)changeRations(state.rations.remaining-1,state.rations.consumed+1)};
+        document.getElementById("ration-undo").onclick=()=>{if(state.rations.consumed>0&&state.rations.remaining<RATION_LIMIT)changeRations(state.rations.remaining+1,state.rations.consumed-1)};
+        document.getElementById("ration-form").onsubmit=e=>{
+          e.preventDefault();
+          const raw=document.getElementById("ration-amount").value,amount=Number(raw);
+          if(!raw.trim()||!Number.isSafeInteger(amount)||amount<0||amount>RATION_LIMIT){rationStatus("Enter a whole number from 0 to "+RATION_LIMIT+".");return}
+          const remaining=e.submitter?.value==="set"?amount:state.rations.remaining+amount;
+          changeRations(remaining,state.rations.consumed);
+        };
         document.querySelectorAll("[data-hp]").forEach(b=>b.onclick=()=>{state.hp=Math.max(0,Math.min(28,state.hp+Number(b.dataset.hp)));commit()});
         document.getElementById("hp-form").onsubmit=e=>{e.preventDefault();const amount=Math.max(1,Number(document.getElementById("hp-amount").value)||1);const mode=e.submitter.value;state.hp=Math.max(0,Math.min(28,state.hp+(mode==="heal"?amount:-amount)));commit()};
         document.querySelectorAll("[data-wand]").forEach(b=>b.onclick=()=>{state.wand=Math.max(0,Math.min(8,state.wand+Number(b.dataset.wand)));commit()});
@@ -161,7 +258,7 @@
         document.querySelectorAll("[data-scroll-use]").forEach(b=>b.onclick=()=>{const scroll=state.scrolls.find(item=>item.id===b.dataset.scrollUse);if(scroll){scroll.used=!scroll.used;commit()}});
         document.querySelectorAll("[data-scroll-remove]").forEach(b=>b.onclick=()=>{const index=state.scrolls.findIndex(item=>item.id===b.dataset.scrollRemove);if(index>=0&&confirm(`Remove scroll spell ${state.scrolls[index].name}?`)){state.scrolls.splice(index,1);commit()}});
         document.getElementById("field-notes").oninput=e=>{state.fieldNotes=e.target.value;saveLabel=save()?"Saved on this device":"Local saving unavailable";const status=document.querySelector(".persist");if(status&&status.lastChild)status.lastChild.textContent=saveLabel};
-        document.getElementById("reset").onclick=()=>{if(confirm("Reset all tracked values to Reylan's starting state?")){state=clone(DEFAULT);editorOpen=false;commit()}};
+        document.getElementById("reset").onclick=()=>{if(confirm("Reset tracked values to Reylan's starting state? Rations will be retained.")){const rations=state.rations;state=clone(DEFAULT);state.rations=rations;editorOpen=false;commit()}};
       }
       render();
     })();
